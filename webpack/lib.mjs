@@ -15,9 +15,10 @@ export default function(env, args) {
         output: {
             filename: 'lasso.js',
             library: {
-                name: 'lasso',
-                type: 'amd'
+                name: 'Lasso',
+                type: 'umd'
             },
+            globalObject: "this",
             path: path.join(__dirname, '..', 'lib'),
             clean: true,
         },

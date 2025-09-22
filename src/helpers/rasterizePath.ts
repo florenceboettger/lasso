@@ -25,10 +25,10 @@ type Intersection = {
 // based on http://alienryderflex.com/polygon_fill/
 export function rasterizePath(path: Path): Bitmap {
     const bb = getBoundingBox(path);
-    const x0 = bb.min.at(0) - 1;
-    const y0 = bb.min.at(1) - 1;
-    const x1 = bb.max.at(0) + 1;
-    const y1 = bb.max.at(1) + 1;
+    const x0 = bb.min[0] - 1;
+    const y0 = bb.min[1] - 1;
+    const x1 = bb.max[0] + 1;
+    const y1 = bb.max[1] + 1;
     const width = x1 - x0;
     const height = y1 - y0;
     const bitCount = width * height;
@@ -46,14 +46,14 @@ export function rasterizePath(path: Path): Bitmap {
 
             // can only intersect if both on different sides
             // LT instead of LE also helps with vertices on line
-            const startSide = y < s2.at(1);
-            const endSide = y < e2.at(1);
+            const startSide = y < s2[1];
+            const endSide = y < e2[1];
             if(startSide === endSide) continue;
 
             const intersection = intersectLineSegments(s1, e1, s2, e2);
             if(!intersection) continue;
 
-            intersections.push(Math.round(intersection.at(0)));
+            intersections.push(Math.round(intersection[0]));
         }
 
         intersections.sort((a, b) => a - b);

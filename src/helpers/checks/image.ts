@@ -16,8 +16,8 @@ export function imageCheck(
 
     const bmp = rasterizePath(mask);
     points.forEach((p, i) => {
-        const x = Math.round(p.at(0));
-        const y = Math.round(p.at(1));
+        const x = Math.round(p[0]);
+        const y = Math.round(p[1]);
         const inside =
             x >= bmp.x0 && x <= bmp.x1 && y >= bmp.y0 && y<= bmp.y1 &&
             bmp.data.get((y - bmp.y0) * bmp.width + (x - bmp.x0));

@@ -187,8 +187,8 @@ export class Lasso {
         }
         const y = this._pathCanvas.height;
         this._pathContext.beginPath();
-        this._pathContext.moveTo(start.at(0), y - start.at(1));
-        points.forEach((p) => this._pathContext.lineTo(p.at(0), y - p.at(1)));
+        this._pathContext.moveTo(start[0], y - start[1]);
+        points.forEach((p) => this._pathContext.lineTo(p[0], y - p[1]));
         this._pathContext.stroke();
     }
 
@@ -231,7 +231,7 @@ export class Lasso {
             const e = pos(ev);
             this._pathContext.clearRect(
                 0, 0, this._pathCanvas.width, this._pathCanvas.height);
-            this.drawLine(s, [s.at(0), e.at(1)], e, [e.at(0), s.at(1)], s);
+            this.drawLine(s, [s[0], e[1]], e, [e[0], s[1]], s);
         }
         const up = (ev: MouseEvent) => {
             const p = this._currentPath;
