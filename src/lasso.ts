@@ -697,9 +697,9 @@ export class Lasso {
 }
 
 export { BitArray } from './types/bitArray';
-export { Mask, Path, Box } from './types/mask';
-export { Options } from './types/options';
-export { PathStyle } from './types/pathStyle';
+export type { Mask, Path, Box } from './types/mask';
+export type { Options } from './types/options';
+export type { PathStyle } from './types/pathStyle';
 export { ResultType } from './types/resultType';
 export { Shape } from './types/shape';
 export { Algorithm } from './types/algorithm';

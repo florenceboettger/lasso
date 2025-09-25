@@ -13,6 +13,9 @@ import {
     vec3,
 } from 'webgl-operate';
 
+import fragmentShader from "./point.frag";
+import vertexShader from "./point.vert";
+
 export class PointRenderer extends Renderer {
     protected _gl: WebGL2RenderingContext;
 
@@ -51,9 +54,9 @@ export class PointRenderer extends Renderer {
         this._navigation._wheelZoom = { process: () => { } };
 
         const vert = new Shader(context, this._gl.VERTEX_SHADER);
-        vert.initialize(require('./point.vert'));
+        vert.initialize(vertexShader);
         const frag = new Shader(context, this._gl.FRAGMENT_SHADER);
-        frag.initialize(require('./point.frag'));
+        frag.initialize(fragmentShader);
         this._program = new Program(context);
         this._program.initialize([vert, frag]);
 

@@ -1,7 +1,13 @@
 head
     title lasso demo
+    style
+        include style.css
 
 body
+    script(type='module').
+        import './demo/index.ts';
+        import './demo/icons.ts';
+        console.log(htmlCanvas)
     canvas#canvas
     //- div#grid
     div#ui

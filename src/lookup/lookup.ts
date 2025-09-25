@@ -12,8 +12,12 @@ type PerfValue = {
     value: number
 };
 
-const header = JSON.parse(require('../lookup/lookupHeader.json')) as Header;
-const data = new Uint8Array(require('../lookup/lookupData.bin').data);
+import headerJSON from './lookupHeader.json';
+const header = headerJSON as Header;
+
+import dataJSON from './lookupData.json';
+const data = new Uint8Array(dataJSON);
+//const data = new Uint8Array(require('../lookup/lookupData.bin').data);
 
 const offsets = {
     pixel:
