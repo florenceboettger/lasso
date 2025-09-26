@@ -168,7 +168,7 @@ export class Lasso {
     protected prepareCanvas() {
         if (!this._pathCanvas) {
             this._pathCanvas = document.createElement('canvas');
-            document.body.appendChild(this._pathCanvas);
+            this._target.parentElement.appendChild(this._pathCanvas); // ensure path canvas gets drawn the same way as the target canvas
             this._pathCanvas.style.position = 'absolute';
             this._pathCanvas.style.pointerEvents = 'none';
             this._pathContext = this._pathCanvas.getContext('2d');
@@ -282,11 +282,15 @@ export class Lasso {
      * @param points The points. Must support `.length` and `.at(index)`.
      * @returns The Lasso instance.
      */
-    public setPoints(points: Source): Lasso {
-        this.points = points;
-        this._steps = [];
-        this._step = -1;
-        this.reset();
+    public setPoints(points: Source, reset: boolean = true): Lasso {
+        if (reset || this._points.length !== points.length) {
+            this.points = points;
+            this._steps = [];
+            this._step = -1;
+            this.reset();
+        } else {
+            this.points = points;
+        }
         return this;
     }
 
@@ -295,7 +299,9 @@ export class Lasso {
      */
     public set points(points: Source) {
         this._points = points;
-        this.reset();
+        this._mCache = undefined;
+        if (this._points.length !== points.length)
+            this.reset();
     }
 
     /**
